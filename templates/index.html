@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Smart Route Planner</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+  <div class="container">
+    <h1>🧭 Smart Route Planner</h1>
+    <p class="subtitle">Tell us what you need — we'll plan the route.</p>
+
+    <textarea id="userInput" placeholder="e.g. I want to go to Anuradhapura, fill gas, get bread and groceries, avoid traffic, and tell me the weather"></textarea>
+
+    <button id="startBtn">🚀 Start</button>
+
+    <div id="loading" class="hidden">Planning your route...</div>
+    <div id="errorBox" class="hidden error"></div>
+
+    <div id="results" class="hidden">
+      <div class="summary">
+        <h2 id="destinationTitle"></h2>
+        <p id="tripStats"></p>
+      </div>
+
+      <div id="weatherBox" class="card weather-card hidden">
+        <h3>☁️ Weather at destination</h3>
+        <p id="weatherText"></p>
+      </div>
+
+      <h3>📍 Your Stops</h3>
+      <div id="stopsList"></div>
+
+      <h3>🗺️ Directions</h3>
+      <ol id="stepsList"></ol>
+    </div>
+  </div>
+
+  <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
